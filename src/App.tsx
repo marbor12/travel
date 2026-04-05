@@ -1,13 +1,18 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import Home from './pages/Home';
-import Destinations from './pages/Destinations';
-import PackageDetail from './pages/PackageDetail';
-import About from './pages/About';
-import CategoryDetail from './pages/CategoryDetail.tsx';
-import SearchResults from './pages/SearchResult';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
+import { useEffect } from "react";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Home from "./pages/Home";
+import Destinations from "./pages/Destinations";
+import PackageDetail from "./pages/PackageDetail";
+import About from "./pages/About";
+import CategoryDetail from "./pages/CategoryDetail";
+import SearchResults from "./pages/SearchResults.tsx";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
