@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Compass } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { cn } from '@/src/lib/utils';
+import { motion, AnimatePresence } from 'motion/react';
 
 const navLinks = [
   { name: 'Beranda', path: '/' },
@@ -31,14 +32,14 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group">
-          <div className="bg-blue-600 p-2 rounded-lg group-hover:rotate-12 transition-transform">
+          <div className="bg-blue-600 p-2 rounded-xl group-hover:rotate-12 transition-transform shadow-lg shadow-blue-600/20">
             <Compass className="text-white w-6 h-6" />
           </div>
           <span className={cn(
-            "text-xl font-bold tracking-tight",
+            "text-2xl font-black tracking-tighter",
             isScrolled ? "text-slate-900" : "text-white"
           )}>
-            Sumatra<span className="text-blue-500">Explorer</span>
+            Wise<span className="text-blue-500">Travel</span>
           </span>
         </Link>
 
@@ -69,42 +70,51 @@ export default function Navbar() {
         {/* Mobile Toggle */}
         <button
           className={cn(
-            "md:hidden p-2 rounded-lg",
-            isScrolled ? "text-slate-900" : "text-white"
+            "md:hidden p-2 rounded-xl transition-all active:scale-90",
+            isScrolled ? "text-slate-900 bg-slate-100" : "text-white bg-white/10 backdrop-blur-md"
           )}
           onClick={() => setIsOpen(!isOpen)}
         >
-          {isOpen ? <X /> : <Menu />}
+          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
 
       {/* Mobile Nav */}
-      {isOpen && (
-        <div className="absolute top-full left-0 right-0 bg-white shadow-xl border-t border-slate-100 md:hidden animate-in slide-in-from-top duration-300">
-          <div className="flex flex-col p-6 gap-4">
-            {navLinks.map((link) => (
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="absolute top-full left-4 right-4 mt-2 bg-white rounded-3xl shadow-2xl border border-slate-100 md:hidden overflow-hidden z-[60]"
+          >
+            <div className="flex flex-col p-6 gap-2">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={cn(
+                    'text-lg font-bold py-3 px-4 rounded-2xl transition-all active:scale-95',
+                    location.pathname === link.path 
+                      ? 'text-blue-600 bg-blue-50' 
+                      : 'text-slate-600 hover:bg-slate-50'
+                  )}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {link.name}
+                </Link>
+              ))}
               <Link
-                key={link.path}
-                to={link.path}
-                className={cn(
-                  'text-lg font-medium py-2 border-b border-slate-50',
-                  location.pathname === link.path ? 'text-blue-600' : 'text-slate-600'
-                )}
+                to="/destinasi"
+                className="bg-blue-600 text-white text-center py-4 rounded-2xl font-black mt-4 shadow-lg shadow-blue-600/20 active:scale-95 transition-all"
                 onClick={() => setIsOpen(false)}
               >
-                {link.name}
+                Pesan Sekarang
               </Link>
-            ))}
-            <Link
-              to="/destinasi"
-              className="bg-blue-600 text-white text-center py-3 rounded-xl font-bold mt-2"
-              onClick={() => setIsOpen(false)}
-            >
-              Pesan Sekarang
-            </Link>
-          </div>
-        </div>
-      )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

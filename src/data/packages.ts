@@ -40,7 +40,7 @@ export const tourPackages: TourPackage[] = [
       { 
         day: 1, 
         title: 'Kedatangan & Transfer ke Parapat', 
-        description: '09:00 - 10:00: Penjemputan di Bandara Kualanamu oleh tim Sumatra Explorer.\n10:00 - 13:00: Perjalanan menuju Parapat via Pematang Siantar.\n13:00 - 14:00: Makan siang di restoran lokal yang menyajikan hidangan khas.\n14:00 - 15:00: Singgah di Toko Paten untuk mencicipi snack legendaris Siantar.\n16:00 - 17:00: Tiba di Parapat, proses check-in hotel.\n17:00 - 19:00: Waktu bebas menikmati sunset di tepi Danau Toba.\n19:00 - 20:00: Makan malam di hotel/restoran lokal.' 
+        description: '09:00 - 10:00: Penjemputan di Bandara oleh tim WiseTravel.\n10:00 - 13:00: Perjalanan menuju Parapat via Pematang Siantar.\n13:00 - 14:00: Makan siang di restoran lokal yang menyajikan hidangan khas.\n14:00 - 15:00: Singgah di Toko Paten untuk mencicipi snack legendaris Siantar.\n16:00 - 17:00: Tiba di Parapat, proses check-in hotel.\n17:00 - 19:00: Waktu bebas menikmati sunset di tepi Danau Toba.\n19:00 - 20:00: Makan malam di hotel/restoran lokal.' 
       },
       { 
         day: 2, 
@@ -61,7 +61,7 @@ export const tourPackages: TourPackage[] = [
     duration: '2 Hari 1 Malam',
     price: 1200000,
     image: 'https://images.unsplash.com/photo-1581467655410-0c2bf55d9d6c?q=80&w=1000&auto=format&fit=crop',
-    description: 'Masuk ke jantung Taman Nasional Gunung Leuser untuk melihat Orangutan Sumatera di habitat aslinya. Pengalaman trekking hutan yang tak terlupakan.',
+    description: 'Masuk ke jantung Taman Nasional untuk melihat Orangutan di habitat aslinya. Pengalaman trekking hutan yang tak terlupakan.',
     highlights: ['Jungle Trekking', 'Melihat Orangutan Liar', 'River Tubing di Sungai Bahorok', 'Camping di Hutan (Opsional)'],
     includes: ['Izin Masuk Taman Nasional', 'Pemandu Trekking Bersertifikat', 'Makan Siang di Hutan', 'Perlengkapan Tubing'],
     excludes: ['Hotel (Bisa diatur)', 'Transportasi ke Bukit Lawang', 'Tips'],
@@ -88,7 +88,7 @@ export const tourPackages: TourPackage[] = [
     duration: '1 Hari Full',
     price: 850000,
     image: 'https://images.unsplash.com/photo-1544965838-54ef8406f868?q=80&w=1000&auto=format&fit=crop',
-    description: 'Kunjungi "The Hidden Paradise" Tangkahan. Mandikan gajah di sungai yang jernih dan nikmati ketenangan hutan hujan Sumatera.',
+    description: 'Kunjungi "The Hidden Paradise" Tangkahan. Mandikan gajah di sungai yang jernih dan nikmati ketenangan hutan hujan yang asri.',
     highlights: ['Memandikan Gajah', 'Berenang di Sungai Jernih', 'Jembatan Gantung Ikonik', 'Suasana Hutan yang Tenang'],
     includes: ['Transportasi Medan-Tangkahan PP', 'Aktivitas Gajah', 'Makan Siang', 'Guide Lokal'],
     excludes: ['Pengeluaran Pribadi', 'Tips'],
